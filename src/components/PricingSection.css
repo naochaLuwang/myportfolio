@@ -1,0 +1,211 @@
+/* ── Pricing Section ────────────────────────────────────── */
+
+/* ── intro ── */
+.pricing-intro {
+  margin-bottom: 4rem;
+  max-width: 600px;
+}
+
+.pricing-headline {
+  font-size: clamp(2.2rem, 4vw, 3.5rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin-bottom: 1rem;
+}
+
+.pricing-sub {
+  font-size: 0.9rem;
+  color: rgba(240, 237, 230, 0.4);
+  line-height: 1.7;
+}
+
+/* ── grid ── */
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+  margin-bottom: 2.5rem;
+}
+
+/* ── card ── */
+.pricing-card {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2.2rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.pricing-card:hover {
+  border-color: rgba(240, 237, 230, 0.25);
+  transform: translateY(-4px);
+}
+
+/* Featured */
+.pricing-card--featured {
+  border-color: rgba(240, 237, 230, 0.35);
+  background: rgba(240, 237, 230, 0.04);
+}
+
+.pricing-card--featured:hover {
+  border-color: rgba(240, 237, 230, 0.6);
+}
+
+/* Badge */
+.pricing-badge {
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--white);
+  color: #0a0a0a;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.9rem;
+  border-radius: 50px;
+  white-space: nowrap;
+}
+
+/* ── Top meta ── */
+
+.pricing-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 0.6rem;
+}
+
+.pricing-index {
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+.pricing-tag {
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.pricing-name {
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* Price */
+.pricing-price-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  border-top: 1px solid var(--border);
+  padding-top: 1.2rem;
+}
+
+.pricing-unit {
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.pricing-price {
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+/* Description */
+.pricing-desc {
+  font-size: 0.82rem;
+  color: rgba(240, 237, 230, 0.45);
+  line-height: 1.7;
+}
+
+/* Features list */
+.pricing-features {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  flex: 1;
+}
+
+.pricing-features li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  font-size: 0.8rem;
+  color: rgba(240, 237, 230, 0.65);
+}
+
+.pricing-check {
+  color: rgba(240, 237, 230, 0.3);
+  font-size: 0.5rem;
+  flex-shrink: 0;
+}
+
+/* CTA */
+.pricing-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(240, 237, 230, 0.5);
+  border: 1px solid var(--border);
+  border-radius: 50px;
+  padding: 0.7rem 1.4rem;
+  transition: all 0.25s ease;
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+.pricing-cta:hover {
+  color: var(--white);
+  border-color: rgba(240, 237, 230, 0.35);
+  gap: 0.9rem;
+}
+
+.pricing-cta--primary {
+  background: var(--white);
+  color: #0a0a0a;
+  border-color: var(--white);
+}
+
+.pricing-cta--primary:hover {
+  background: rgba(240, 237, 230, 0.88);
+  color: #0a0a0a;
+  border-color: transparent;
+}
+
+/* Note */
+.pricing-note {
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  color: rgba(240, 237, 230, 0.22);
+  text-align: center;
+  border-top: 1px solid var(--border);
+  padding-top: 2rem;
+}
+
+/* ── Responsive ── */
+@media (max-width: 960px) {
+  .pricing-grid { grid-template-columns: 1fr 1fr; }
+  .pricing-card:last-child { grid-column: 1 / -1; }
+}
+
+@media (max-width: 600px) {
+  .pricing-grid { grid-template-columns: 1fr; }
+  .pricing-card:last-child { grid-column: auto; }
+}
