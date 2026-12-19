@@ -12,18 +12,21 @@ export default function ProjectsSection() {
   return (
     <section id="projects" className="section projects-section">
       <div className="container">
-        <span className="section-label">Selected Work</span>
+        <span className="section-label">Selected work</span>
 
         <div className="projects-split">
           {/* ── Left: project list ── */}
           <ul className="projects-list">
             {projects.map((p, i) => (
-              <li
+              <motion.li
                 key={p.id}
                 className={`project-list-item ${i === activeIdx ? 'active' : ''}`}
                 onMouseEnter={() => setActiveIdx(i)}
                 onClick={() => navigate(`/project/${p.id}`)}
                 data-cursor-hover
+                whileHover={{ x: 10, backgroundColor: "rgba(243, 241, 236, 0.03)" }}
+                whileTap={{ scale: 0.98 }}
+                transition={{ type: "spring", stiffness: 400, damping: 10 }}
               >
                 <span className="pli-index">0{i + 1}</span>
 
@@ -41,7 +44,7 @@ export default function ProjectsSection() {
                 </div>
 
                 <span className="pli-arrow">↗</span>
-              </li>
+              </motion.li>
             ))}
           </ul>
 
@@ -52,15 +55,15 @@ export default function ProjectsSection() {
                 <motion.div
                   key={active.id}
                   className="preview-frame"
-                  style={{ background: `linear-gradient(135deg, ${active.color} 0%, #0a0a0a 100%)` }}
+                  style={{ background: `linear-gradient(135deg, ${active.color} 0%, var(--bg) 100%)` }}
                   initial={{ opacity: 0, y: 24, scale: 0.97 }}
                   animate={{ opacity: 1, y: 0,  scale: 1 }}
                   exit={{ opacity: 0, y: -16, scale: 0.97 }}
                   transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
                 >
-                  {active.screenshot ? (
+                  {active.cover ? (
                     <img
-                      src={active.screenshot}
+                      src={active.cover}
                       alt={active.title}
                       className="preview-screenshot"
                     />
@@ -83,7 +86,9 @@ export default function ProjectsSection() {
 
                   {/* Bottom meta */}
                   <div className="preview-meta">
-                    <span className="preview-category">{active.category}</span>
+                    <span className="preview-category">
+                      {active.category} · {active.type}
+                    </span>
                     <span className="preview-year">{active.year}</span>
                   </div>
                 </motion.div>

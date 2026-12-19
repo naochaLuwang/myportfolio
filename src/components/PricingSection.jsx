@@ -1,137 +1,141 @@
-import { motion } from 'framer-motion';
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Check } from 'lucide-react';
+import { buildTiers, carePlans } from '../data/pricing';
 import './PricingSection.css';
 
-const plans = [
-  {
-    index: '01',
-    name: 'Starter',
-    tag: 'Static & Minimal Websites',
-    price: '₹10,000',
-    unit: 'fixed',
-    description: 'Clean, fast, fully responsive static websites. Perfect for portfolios, landing pages, and personal branding.',
-    features: [
-      'Fully responsive design',
-      'Up to 5 pages',
-      'SEO optimised',
-      'Performance-tuned',
-      'Contact form integration',
-      '2 rounds of revisions',
-    ],
-    cta: 'Get Started',
-    highlight: false,
-  },
-  {
-    index: '02',
-    name: 'Business',
-    tag: 'Small & Medium Business Apps',
-    price: '₹70,000',
-    unit: 'starting from',
-    description: 'Full-stack web applications built for scale. Includes admin panels, authentication, database design, and API integrations.',
-    features: [
-      'Custom full-stack architecture',
-      'Auth & dashboard system',
-      'Database design & setup',
-      'REST / GraphQL APIs',
-      'Third-party integrations',
-      'Deployment & CI/CD',
-      '3 months of support',
-    ],
-    cta: 'Let\'s Talk',
-    highlight: true,
-  },
-  {
-    index: '03',
-    name: 'Enterprise',
-    tag: 'Large & Complex Projects',
-    price: 'Let\'s talk',
-    unit: 'negotiable',
-    description: 'Custom scoped for larger businesses, SaaS platforms, and complex engineering challenges. Pricing depends on scope.',
-    features: [
-      'Architecture consultation',
-      'Team collaboration',
-      'Custom timelines',
-      'Long-term engagement',
-      'Priority support',
-      'NDA available',
-    ],
-    cta: 'Request a Quote',
-    highlight: false,
-  },
-];
+const spring = { type: 'spring', stiffness: 360, damping: 32 };
 
-export default function PricingSection() {
+const modes = {
+  build: {
+    label: 'One-time build',
+    hint: 'One-time project fee',
+    plans: buildTiers,
+    columns: 4,
+  },
+  care: {
+    label: 'Care plans',
+    hint: 'Monthly ongoing care',
+    plans: carePlans,
+    columns: 3,
+  },
+};
+
+function PlanCard({ plan, delay = 0, onSelectPlan }) {
+  return (
+    <motion.article
+      className={`plan-card ${plan.highlight ? 'plan-card--featured' : ''}`}
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -10 }}
+      transition={{ duration: 0.35, delay, ease: [0.16, 1, 0.3, 1] }}
+    >
+      <div className="plan-head">
+        <div className="plan-title-row">
+          <h3 className="plan-title">{plan.name}</h3>
+          {plan.badge && <span className="plan-badge">{plan.badge}</span>}
+        </div>
+        <p className="plan-tag">{plan.tag}</p>
+      </div>
+
+      <div className="plan-price">
+        <span className="plan-amount mono-num">{plan.price}</span>
+        {plan.unit && <span className="plan-unit">{plan.unit}</span>}
+      </div>
+
+      <p className="plan-desc">{plan.description}</p>
+
+      <ul className="plan-features">
+        {plan.features.map((feature) => (
+          <li key={feature}>
+            <Check size={15} strokeWidth={2} className="plan-check" aria-hidden="true" />
+            <span>{feature}</span>
+          </li>
+        ))}
+      </ul>
+
+      <button
+        type="button"
+        className={`btn plan-cta ${plan.highlight ? 'btn--primary' : ''}`}
+        onClick={() =>
+          onSelectPlan?.({
+            type: plan.briefType,
+            budget: plan.briefBudget,
+            planName: plan.name,
+          })
+        }
+      >
+        {plan.cta}
+      </button>
+    </motion.article>
+  );
+}
+
+export default function PricingSection({ onSelectPlan }) {
+  const [mode, setMode] = useState('build');
+  const current = modes[mode];
+
   return (
     <section id="pricing" className="section pricing-section">
       <div className="container">
-        <span className="section-label">Pricing</span>
+        <h2 className="section-heading">Clear starting points.</h2>
+        <p className="section-lead">
+          Transparent starting prices for small businesses. Every project gets a final quote after
+          a short call.
+        </p>
 
-        <motion.div
-          className="pricing-intro"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-        >
-          <h2 className="pricing-headline">Transparent. Simple. Fair.</h2>
-          <p className="pricing-sub">
-            Every project is unique. These are starting points—reach out and let's find the right fit.
-          </p>
-        </motion.div>
+        <div className="pricing-toolbar">
+          <div className="pricing-toggle" role="tablist" aria-label="Pricing type">
+            {Object.entries(modes).map(([key, m]) => (
+              <button
+                key={key}
+                type="button"
+                role="tab"
+                aria-selected={mode === key}
+                className={`pricing-toggle-btn ${mode === key ? 'is-active' : ''}`}
+                onClick={() => setMode(key)}
+              >
+                {mode === key && (
+                  <motion.span
+                    layoutId="pricing-mode-pill"
+                    className="pricing-toggle-bg"
+                    transition={spring}
+                  />
+                )}
+                <span className="pricing-toggle-label">{m.label}</span>
+              </button>
+            ))}
+          </div>
 
-        <div className="pricing-grid">
-          {plans.map((plan, i) => (
-            <motion.div
-              key={i}
-              className={`pricing-card ${plan.highlight ? 'pricing-card--featured' : ''}`}
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7, delay: i * 0.12, ease: [0.16, 1, 0.3, 1] }}
-              data-cursor-hover
-            >
-              {plan.highlight && (
-                <div className="pricing-badge">Most Popular</div>
-              )}
-
-              <div className="pricing-card-top">
-                <div className="pricing-meta">
-                  <span className="pricing-index">{plan.index}</span>
-                  <span className="pricing-tag">{plan.tag}</span>
-                </div>
-                <h3 className="pricing-name">{plan.name}</h3>
-              </div>
-
-              <div className="pricing-price-block">
-                <span className="pricing-unit">{plan.unit}</span>
-                <span className="pricing-price">{plan.price}</span>
-              </div>
-
-              <p className="pricing-desc">{plan.description}</p>
-
-              <ul className="pricing-features">
-                {plan.features.map((f, j) => (
-                  <li key={j}>
-                    <span className="pricing-check">✦</span> {f}
-                  </li>
-                ))}
-              </ul>
-
-              <a href="#contact" className={`pricing-cta ${plan.highlight ? 'pricing-cta--primary' : ''}`}>
-                {plan.cta} <span>→</span>
-              </a>
-            </motion.div>
-          ))}
+          <span className="pricing-hint">{current.hint}</span>
         </div>
 
-        <motion.p
-          className="pricing-note"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.5, duration: 0.6 }}
-        >
-          All prices are in INR and exclusive of taxes. Payment terms are flexible — 50% upfront, 50% on delivery.
-        </motion.p>
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={mode}
+            className={`plan-grid plan-grid--${current.columns}`}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+          >
+            {current.plans.map((plan, i) => (
+              <PlanCard
+                key={plan.name}
+                plan={plan}
+                delay={i * 0.05}
+                onSelectPlan={onSelectPlan}
+              />
+            ))}
+          </motion.div>
+        </AnimatePresence>
+
+        <p className="pricing-alt">
+          Prefer a quick chat?{' '}
+          <a href="https://wa.me/918132043928" target="_blank" rel="noopener noreferrer">
+            Message us on WhatsApp
+          </a>
+        </p>
       </div>
     </section>
   );

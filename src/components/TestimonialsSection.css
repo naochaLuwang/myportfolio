@@ -1,0 +1,111 @@
+.testimonials-layout {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 80px;
+  align-items: end;
+}
+
+.testimonial-main {
+  position: relative;
+  max-width: 900px;
+}
+
+.quote-mark {
+  font-size: 96px;
+  font-weight: 600;
+  line-height: 0.6;
+  height: 40px;
+  color: var(--muted);
+  user-select: none;
+  pointer-events: none;
+}
+
+.testimonial-quote {
+  font-size: clamp(26px, 3.4vw, 44px);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  margin-bottom: 40px;
+}
+
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.author-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.author-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.author-name { font-size: 16px; font-weight: 500; }
+.author-role { font-size: 14px; color: var(--muted); }
+
+.testimonial-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 24px;
+}
+
+.testimonial-dots {
+  display: flex;
+  gap: 8px;
+}
+
+.t-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1px solid var(--white);
+  background: transparent;
+  transition: background 0.2s ease;
+}
+
+.t-dot.active { background: var(--white); }
+
+.testimonial-nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.t-nav-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--white);
+  font-size: 16px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.t-nav-btn:hover {
+  background: var(--white);
+  color: var(--bg);
+}
+
+.t-counter {
+  font-size: 14px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 860px) {
+  .testimonials-layout { grid-template-columns: 1fr; gap: 40px; }
+  .testimonial-controls { align-items: flex-start; }
+}

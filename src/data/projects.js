@@ -1,48 +1,132 @@
-// Shared project data — used by both the timeline and the detail page.
-// Add screenshot paths once you have real screenshots.
-// `screenshot` can be a URL or an imported local asset path.
+// ─────────────────────────────────────────────────────────────
+// Project data. Each entry powers both the Work list and the
+// case-study page (/project/:id).
+// ─────────────────────────────────────────────────────────────
 
 export const projects = [
   {
-    id: 'e-commerce-architecture',
-    title: 'E-Commerce Architecture',
-    year: '2024',
-    category: 'Full-Stack',
-    summary: 'A scalable digital storefront with real-time inventory sync, 3D product previews, and a seamless checkout experience.',
-    description: `Built a production-ready e-commerce platform from the ground up. The architecture focuses on performance — code-split routes, optimistic UI updates, and edge-cached API responses. The 3D product viewer renders GLB models at 60fps using React Three Fiber. The backend is a serverless Node.js API on Vercel with Supabase as the primary database.`,
-    tech: ['Next.js', 'Three.js', 'TailwindCSS', 'Supabase', 'Node.js', 'Vercel'],
-    liveUrl: 'https://example.com',
-    githubUrl: 'https://github.com',
-    screenshot: null, // replace with your actual screenshot URL / import
-    color: '#1a1a2e',
-    accent: '#4a9eff',
+    id: 'the-makeup-store-wangkhei',
+    title: 'The Makeup Store Wangkhei',
+    shortTitle: 'The Makeup Store',
+    year: '2025',
+    category: 'Beauty & Retail',
+    type: 'Web App · iOS · Android',
+    featured: true,
+    rating: '4.8',
+    ratingMeta: '120+ reviews on Play Store',
+    summary:
+      'A full e-commerce storefront for a luxury makeup retailer in Imphal, shipped with live Android and iOS apps.',
+    problem:
+      'A local luxury beauty retailer was limited to walk-in customers and needed to sell online, manage a large multi-brand catalog, and reach shoppers across Imphal East and West.',
+    approach:
+      'Built a complete storefront with brand and category browsing, search, wishlist, accounts, cart and checkout, offers, rewards, and local shipping rules, all backed by an admin-managed product catalog. The site was then packaged as native Android and iOS apps for on-the-go shopping.',
+    outcome:
+      'Live on both Google Play (4.8★, 120+ reviews) and the App Store, selling a full catalog of luxury makeup and skincare brands.',
+    role: 'Design & Development',
+    tech: ['Next.js', 'Supabase', 'TailwindCSS', 'Android (TWA)', 'iOS'],
+    cover:
+      'https://play-lh.googleusercontent.com/dUduLnu0oAOEczx7g_NLasJ1UVt4XCnliixkXV3kEPZLlWuCAE5jZW8YBlT2ZlvNd_Tl-tHBBNv1hmlcMSTN-CM=w1052-h592-rw',
+    views: [
+      {
+        label: 'Storefront',
+        src: 'https://play-lh.googleusercontent.com/dUduLnu0oAOEczx7g_NLasJ1UVt4XCnliixkXV3kEPZLlWuCAE5jZW8YBlT2ZlvNd_Tl-tHBBNv1hmlcMSTN-CM=w1052-h592-rw',
+      },
+      {
+        label: 'Catalog',
+        src: 'https://play-lh.googleusercontent.com/zSDjHhn7ehIOHfurwYupa8n9QplLtAZphaYIUWiXsAkqlWv1TgLqlAcsoj222s5HN46nIXMfCVJgDnz_pxcH8A=w1052-h592-rw',
+      },
+      {
+        label: 'Checkout',
+        src: 'https://play-lh.googleusercontent.com/Lvi1yQXDNiW5PfcKXNd3VCaBiXN-J40OIl601C3_c_k7fZ_rckau1CmRBLHopnyzH1xe-fEbkdAwSHKr8D1eKQ=w1052-h592-rw',
+      },
+    ],
+    screenshots: [
+      'https://play-lh.googleusercontent.com/zSDjHhn7ehIOHfurwYupa8n9QplLtAZphaYIUWiXsAkqlWv1TgLqlAcsoj222s5HN46nIXMfCVJgDnz_pxcH8A=w1052-h592-rw',
+      'https://play-lh.googleusercontent.com/Lvi1yQXDNiW5PfcKXNd3VCaBiXN-J40OIl601C3_c_k7fZ_rckau1CmRBLHopnyzH1xe-fEbkdAwSHKr8D1eKQ=w1052-h592-rw',
+    ],
+    liveUrl: 'https://themakeupstorewangkhei.com',
+    playStoreUrl:
+      'https://play.google.com/store/apps/details?id=com.themakeupstorewangkhei.twa',
+    appStoreUrl: 'https://apps.apple.com/in/app/the-makeup-store/id6807716530',
+    githubUrl: null,
+    color: '#1b131d',
+    accent: '#c4ceff',
   },
   {
-    id: 'healthcare-ai-portal',
-    title: 'Healthcare AI Portal',
-    year: '2024',
-    category: 'Full-Stack · AI',
-    summary: 'An intuitive patient dashboard with automated booking and AI-driven symptom analysis with robust security.',
-    description: `Designed and built a healthcare SaaS platform for a diagnostic clinic chain. Patients can book tests, track results, and get preliminary AI-based symptom guidance. The system uses a Python ML model served via FastAPI, with a React frontend and a PostgreSQL database with row-level security for HIPAA compliance.`,
-    tech: ['React', 'Node.js', 'Python', 'FastAPI', 'PostgreSQL', 'Docker'],
-    liveUrl: 'https://example.com',
-    githubUrl: 'https://github.com',
-    screenshot: null,
-    color: '#0d1f1a',
-    accent: '#4affa0',
+    id: 'daciana',
+    title: 'Daciana',
+    shortTitle: 'Daciana',
+    year: '2025',
+    category: 'Cosmetics & Stationery',
+    type: 'Web App · iOS · Android',
+    featured: true,
+    rating: null,
+    ratingMeta: 'Live on Play Store & App Store',
+    summary:
+      'A dual-category online store uniting cosmetics and stationery in two cleanly separated product worlds.',
+    problem:
+      'A brand selling both cosmetics and stationery needed a single online store that kept two very different product lines easy to browse without feeling disjointed.',
+    approach:
+      'Built a unified storefront with a clear category split, product variants, discounts, saved items, customer accounts, and a bag and checkout flow, plus a self-serve admin for managing the catalog.',
+    outcome:
+      'Live online store plus native Android and iOS apps, serving cosmetics and stationery customers from a single, easy-to-manage storefront.',
+    role: 'Design & Development',
+    tech: ['Next.js', 'Supabase', 'TailwindCSS', 'Android', 'iOS'],
+    cover:
+      'https://bcozsouelwdvlkcfxerx.supabase.co/storage/v1/object/public/storefront-media/storefront/collections/everyday-edit-4fb82874381d.webp',
+    views: [
+      {
+        label: 'Everyday',
+        src: 'https://bcozsouelwdvlkcfxerx.supabase.co/storage/v1/object/public/storefront-media/storefront/collections/everyday-edit-4fb82874381d.webp',
+      },
+      {
+        label: 'Beauty',
+        src: 'https://bcozsouelwdvlkcfxerx.supabase.co/storage/v1/object/public/storefront-media/storefront/collections/beauty-edit-3737f8c0a043.webp',
+      },
+      {
+        label: 'Stationery',
+        src: 'https://bcozsouelwdvlkcfxerx.supabase.co/storage/v1/object/public/storefront-media/storefront/collections/stationery-edit-6d954d3300ea.webp',
+      },
+    ],
+    screenshots: [
+      'https://bcozsouelwdvlkcfxerx.supabase.co/storage/v1/object/public/storefront-media/storefront/collections/beauty-edit-3737f8c0a043.webp',
+      'https://bcozsouelwdvlkcfxerx.supabase.co/storage/v1/object/public/storefront-media/storefront/collections/stationery-edit-6d954d3300ea.webp',
+      'https://play-lh.googleusercontent.com/Nb4zEaUjT5E0IgXZWNvEb-CGGfJUoNGOtwOm9ubBsvnOqXakxMRXdRD26iNf4_l8BX3ojUdK3trO7YSNta93mQ=w526-h296-rw',
+      'https://play-lh.googleusercontent.com/5PWNTBU6bGrU7exj9TYw4iw1h9MrYt31vJZBw4Xx_cZNHrAACOl11099jVTM8MY6t7Ltp59FrJeKzO942dhYsA=w526-h296-rw',
+      'https://play-lh.googleusercontent.com/8jO-oqoAHwT9TLlhPYd3bMFE3r3dYHkfOWfs1CIBpaSwhkyYTJXCk1RC4QuxDo9Og5nbT6w0_JS0LLowHG1pt5A=w526-h296-rw',
+    ],
+    liveUrl: 'https://dacianastore.in',
+    playStoreUrl:
+      'https://play.google.com/store/apps/details?id=com.luwangtech.daciana',
+    appStoreUrl: 'https://apps.apple.com/in/app/daciana-store/id6835797825',
+    githubUrl: null,
+    color: '#171520',
+    accent: '#c4ceff',
   },
   {
-    id: 'financial-analytics',
-    title: 'Financial Analytics',
-    year: '2023',
-    category: 'Data · Real-time',
-    summary: 'A real-time data-visualization platform for portfolio management with sub-second latency updates.',
-    description: `Built a live financial analytics dashboard that renders high-frequency market data using D3.js. WebSocket streams feed the data pipeline, with Redis for pub/sub and caching. The UI updates at up to 30fps without blocking the main thread thanks to a Web Worker-based data transformer. The chart library is fully custom — no off-the-shelf wrappers.`,
-    tech: ['React', 'D3.js', 'WebSocket', 'Redis', 'Node.js', 'Web Workers'],
-    liveUrl: 'https://example.com',
-    githubUrl: 'https://github.com',
-    screenshot: null,
-    color: '#1f1500',
-    accent: '#ffcc4a',
+    id: 'hrm-portal',
+    title: 'HRM Portal',
+    shortTitle: 'HRM Portal',
+    year: '2025',
+    category: 'Internal Tools',
+    type: 'Web App',
+    featured: false,
+    rating: null,
+    ratingMeta: null,
+    summary: 'A web-based HR management portal for handling staff records, schedules, and day-to-day operations.',
+    problem: null,
+    approach: null,
+    outcome: null,
+    role: 'Design & Development',
+    tech: ['Web App', 'Auth', 'Dashboard'],
+    cover: null,
+    views: [],
+    screenshots: [],
+    liveUrl: 'https://hrm.themakeupstorewangkhei.com',
+    playStoreUrl: null,
+    appStoreUrl: null,
+    githubUrl: null,
+    color: '#11161f',
+    accent: '#c4ceff',
   },
 ];

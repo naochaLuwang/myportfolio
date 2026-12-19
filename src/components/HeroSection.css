@@ -1,165 +1,311 @@
-/* ═══════════════════════════ HERO ═══════════════════════════ */
+/* ═══════════════════════════ HERO: THESIS + TRIPTYCH ═══════════════════════════ */
 .hero-section {
-  min-height: 100vh;
+  position: relative;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  padding: 1.6rem 2.5rem 2rem;
-  position: relative;
+  justify-content: center;
+  padding: 96px 0 40px;
   overflow: hidden;
 }
 
-/* ── meta bar ── */
-.hero-meta {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 0.67rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: rgba(240, 237, 230, 0.38);
-  padding-top: 5rem;
+.hero-aura {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(1040px, 95vw);
+  height: min(540px, 60vh);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(196, 206, 255, 0.12) 0%,
+    rgba(196, 206, 255, 0.04) 42%,
+    rgba(11, 13, 16, 0) 72%
+  );
+  pointer-events: none;
+  z-index: 0;
 }
 
-.hero-meta-item { white-space: nowrap; }
-
-/* ── center block ── */
-.hero-center {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0;
-  margin: auto 0;
-}
-
-.hero-name-row {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  position: relative;
+.hero-bottom-fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 96px;
+  background: linear-gradient(to top, var(--bg) 0%, rgba(11, 13, 16, 0) 100%);
+  pointer-events: none;
   z-index: 2;
 }
 
-/* ── Individual interactive letters ── */
-.hero-letter {
-  font-size: clamp(5.5rem, 14vw, 13rem);
-  font-weight: 900;
-  letter-spacing: -0.03em;
-  line-height: 0.9;
-  white-space: nowrap;
-  color: var(--white);
-  user-select: none;
-  cursor: none;
-  transition: color 0.2s ease, text-shadow 0.2s ease;
-  will-change: transform;
-  transform-origin: center center;
+/* ── Centered Thesis ── */
+.hero-thesis {
   position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 20px;
 }
 
-.hero-letter.letter-outline {
-  color: transparent;
-  -webkit-text-stroke: 1.5px rgba(240, 237, 230, 0.6);
+.hero-title {
+  font-size: clamp(42px, 5.8vw, 78px);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+  max-width: 15ch;
 }
 
-/* Hover glow effect */
-.hero-letter.letter-hovered:not(.letter-outline) {
-  color: #ffffff;
-  text-shadow:
-    0 0 20px rgba(240, 237, 230, 0.35),
-    0 0 60px rgba(240, 237, 230, 0.15);
+.hero-title em {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--accent);
+  display: inline-block;
+  padding-bottom: 0.06em;
 }
 
-.hero-letter.letter-outline.letter-hovered {
-  -webkit-text-stroke-color: rgba(240, 237, 230, 1);
-  text-shadow:
-    0 0 30px rgba(240, 237, 230, 0.2),
-    0 0 80px rgba(240, 237, 230, 0.08);
+.hero-promise {
+  max-width: 50ch;
+  font-size: clamp(15.5px, 1.35vw, 18px);
+  line-height: 1.55;
+  color: var(--body);
 }
 
-/* Scramble characters — slightly different style */
-.scramble-char {
-  color: rgba(240, 237, 230, 0.3);
-  font-variant-numeric: tabular-nums;
-}
-
-.scramble-char.letter-outline {
-  color: transparent;
-  -webkit-text-stroke-color: rgba(240, 237, 230, 0.25);
-}
-
-/* ── role ticker ── */
-.hero-role {
+.hero-actions {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  margin-top: 2rem;
-  font-size: 0.72rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: rgba(240, 237, 230, 0.4);
-  flex-wrap: wrap;
   justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 6px;
 }
 
-/* ── bottom cta bar ── */
-.hero-bottom {
+/* ── Floating App Triptych ── */
+.triptych-stage {
+  position: relative;
+  z-index: 3;
+  margin-top: clamp(36px, 5vh, 56px);
+  width: 100%;
   display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  padding-bottom: 0.5rem;
-  border-top: 1px solid var(--border);
-  padding-top: 1.2rem;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
 }
 
-.hero-cta {
+.triptych-track {
+  position: relative;
+  width: 100%;
+  max-width: 1440px;
+  height: clamp(230px, 34vw, 410px);
+  margin: 0 auto;
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  font-size: 0.78rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: rgba(240, 237, 230, 0.55);
-  transition: color 0.3s ease, gap 0.3s ease;
+  justify-content: center;
+  perspective: 1400px;
 }
 
-.hero-cta:hover { color: var(--white); gap: 1rem; }
-
-.hero-cta-arrow {
-  font-size: 1rem;
-  transition: transform 0.3s ease;
-}
-
-.hero-cta:hover .hero-cta-arrow { transform: translateX(4px) translateY(-2px); }
-
-/* ── scroll line ── */
-.scroll-line {
+.triptych-slot {
   position: absolute;
-  bottom: 0;
-  left: 50%;
-  width: 1px;
-  height: 70px;
-  background: var(--border);
-  transform: translateX(-50%);
-  overflow: hidden;
+  width: min(640px, 56vw);
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
 }
 
-.scroll-line-inner {
+.triptych-frame {
+  display: block;
   width: 100%;
-  height: 50%;
-  background: var(--white);
-  animation: scroll-drip 2s ease-in-out infinite;
+  padding: 10px;
+  border-radius: var(--radius-frame);
+  border: 1px solid var(--border);
+  background: linear-gradient(160deg, rgba(26, 31, 41, 0.92), rgba(14, 17, 22, 0.96));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 32px 84px rgba(0, 0, 0, 0.52);
+  cursor: pointer;
+  transition: border-color 0.25s ease, filter 0.25s ease;
 }
 
-@keyframes scroll-drip {
-  0%   { transform: translateY(-100%); }
-  100% { transform: translateY(200%); }
+.triptych-frame--active {
+  border-color: var(--accent-line);
+  box-shadow:
+    inset 0 1px 0 rgba(196, 206, 255, 0.24),
+    0 36px 96px rgba(0, 0, 0, 0.62);
 }
 
-/* ── responsive ── */
-@media (max-width: 700px) {
-  .hero-meta { flex-direction: column; gap: 0.5rem; align-items: flex-start; }
-  .hero-bottom { flex-direction: column; gap: 1rem; align-items: flex-start; }
-  .hero-letter { font-size: clamp(3.5rem, 18vw, 6rem); }
+.triptych-frame--side:hover {
+  border-color: var(--border-strong);
+  filter: brightness(1.18);
+}
+
+.triptych-screen {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-media);
+  overflow: hidden;
+  background: #0d1015;
+}
+
+.triptych-screen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ── Caption & Controls Row ── */
+.triptych-caption-row {
+  position: relative;
+  z-index: 4;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+}
+
+.triptych-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  justify-self: start;
+}
+
+.triptych-title {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.triptych-sub {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.triptych-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  justify-self: center;
+}
+
+.triptych-dot-btn {
+  position: relative;
+  height: 30px;
+  padding: 0 13px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.triptych-dot-btn:hover,
+.triptych-dot-btn.is-active {
+  color: var(--ink);
+}
+
+.triptych-dot-pill {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-pill);
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-strong);
+  z-index: 0;
+}
+
+.triptych-dot-label {
+  position: relative;
+  z-index: 1;
+}
+
+.triptych-link {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--accent);
+  white-space: nowrap;
+  transition: opacity 0.2s ease;
+}
+
+.triptych-link:hover {
+  opacity: 0.78;
+}
+
+@media (max-width: 960px) {
+  .triptych-slot {
+    width: min(560px, 78vw);
+  }
+
+  .triptych-track {
+    height: clamp(230px, 46vw, 360px);
+  }
+
+  .triptych-caption-row {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    gap: 14px;
+  }
+
+  .triptych-meta,
+  .triptych-link {
+    justify-self: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-section {
+    padding: 96px 0 48px;
+    min-height: auto;
+  }
+
+  .hero-actions {
+    width: 100%;
+    max-width: 360px;
+  }
+
+  .hero-actions .btn {
+    flex: 1;
+  }
+
+  .triptych-slot {
+    width: calc(100vw - 40px);
+  }
+
+  .triptych-slot.is-side {
+    pointer-events: none;
+  }
+
+  .triptych-track {
+    height: clamp(200px, 54vw, 280px);
+  }
+
+  .triptych-frame {
+    padding: 7px;
+    border-radius: 20px;
+  }
+
+  .triptych-screen {
+    border-radius: 14px;
+  }
+
+  .triptych-controls {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .triptych-dot-btn {
+    padding: 0 10px;
+    font-size: 12px;
+  }
 }

@@ -1,37 +1,63 @@
-import React from 'react';
+import { useState, useCallback } from 'react';
 import { Routes, Route } from 'react-router-dom';
-import CustomCursor from './components/CustomCursor';
+import { MotionConfig } from 'framer-motion';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
-import AboutSection from './components/AboutSection';
-import SkillsSection from './components/SkillsSection';
-import ProjectsSection from './components/ProjectsSection';
+import ServicesSection from './components/ServicesSection';
+import ProcessSection from './components/ProcessSection';
+import StudioSection from './components/StudioSection';
 import PricingSection from './components/PricingSection';
-import ContactSection from './components/ContactSection';
+import BriefSection from './components/BriefSection';
+import SiteFooter from './components/SiteFooter';
 import ProjectDetail from './pages/ProjectDetail';
 import './App.css';
 
 function HomePage() {
+  const [briefSelection, setBriefSelection] = useState({
+    type: '',
+    budget: '',
+    planName: '',
+  });
+
+  const handleSelectPlan = useCallback((preset) => {
+    setBriefSelection({
+      type: preset.type || '',
+      budget: preset.budget || '',
+      planName: preset.planName || '',
+    });
+    const target = document.getElementById('brief');
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, []);
+
   return (
     <div className="app">
-      <CustomCursor />
       <Navbar />
-      <HeroSection />
-      <AboutSection />
-      <SkillsSection />
-      <ProjectsSection />
-      <PricingSection />
-      <ContactSection />
+      <main>
+        <HeroSection />
+        <ServicesSection onSelectPlan={handleSelectPlan} />
+        <ProcessSection />
+        <StudioSection />
+        <PricingSection onSelectPlan={handleSelectPlan} />
+        <BriefSection
+          selection={briefSelection}
+          onSelectionChange={setBriefSelection}
+        />
+      </main>
+      <SiteFooter />
     </div>
   );
 }
 
 function App() {
   return (
-    <Routes>
-      <Route path="/" element={<HomePage />} />
-      <Route path="/project/:id" element={<ProjectDetail />} />
-    </Routes>
+    <MotionConfig reducedMotion="user">
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/project/:id" element={<ProjectDetail />} />
+      </Routes>
+    </MotionConfig>
   );
 }
 

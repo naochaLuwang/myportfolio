@@ -1,30 +1,28 @@
-.contact-section {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  min-height: 85vh;
-  padding-bottom: 0;
+.contact-block {
+  margin-bottom: 72px;
+}
+
+.contact-block .container {
+  max-width: none;
+  padding: 0;
 }
 
 .contact-headline {
-  margin-bottom: 5rem;
+  margin-bottom: 72px;
 }
 
 .contact-eyebrow {
   display: block;
-  font-size: 0.7rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  font-size: 18px;
   color: var(--muted);
-  margin-bottom: 1.5rem;
+  margin-bottom: 20px;
 }
 
 .contact-cta-text {
-  font-size: clamp(3rem, 8vw, 7rem);
-  font-weight: 900;
-  letter-spacing: -0.03em;
-  line-height: 1;
-  color: var(--white);
+  font-size: clamp(56px, 9vw, 136px);
+  font-weight: 600;
+  letter-spacing: -0.055em;
+  line-height: 0.95;
 }
 
 .contact-bottom {
@@ -32,57 +30,45 @@
   align-items: center;
   justify-content: space-between;
   border-top: 1px solid var(--border);
-  padding-top: 2rem;
+  padding-top: 32px;
   flex-wrap: wrap;
-  gap: 1.5rem;
+  gap: 24px;
 }
 
 .contact-email {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  font-size: clamp(1rem, 2.5vw, 1.5rem);
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  color: var(--white);
-  transition: gap 0.3s ease, opacity 0.3s ease;
+  gap: 12px;
+  font-size: clamp(20px, 2.4vw, 32px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  transition: opacity 0.2s ease;
 }
 
-.contact-email:hover { gap: 1.5rem; opacity: 0.7; }
+.contact-email:hover { opacity: 0.6; }
 
 .contact-socials {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  flex-wrap: wrap;
+  gap: 16px;
 }
 
 .social-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  font-size: 0.72rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: rgba(240, 237, 230, 0.45);
-  transition: color 0.25s ease;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--muted);
+  transition: color 0.2s ease;
 }
 
 .social-link:hover { color: var(--white); }
 
 .social-sep { color: var(--border); }
 
-/* ── footer ── */
-.site-footer {
-  border-top: 1px solid var(--border);
-  padding: 1.5rem 0;
-  margin-top: 4rem;
-}
-
-.site-footer .container {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.65rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: rgba(240, 237, 230, 0.25);
+.contact-reply {
+  margin-top: 24px;
+  font-size: 17px;
+  color: var(--muted);
 }

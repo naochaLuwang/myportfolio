@@ -1,134 +1,197 @@
-import { useParams, useNavigate } from 'react-router-dom';
+import { useEffect } from 'react';
+import { useParams, useNavigate, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowLeft, ExternalLink, Github } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ExternalLink, Github, Smartphone } from 'lucide-react';
 import { projects } from '../data/projects';
-import CustomCursor from '../components/CustomCursor';
-import '../pages/ProjectDetail.css';
+import './ProjectDetail.css';
+
+const caseSections = [
+  { key: 'problem', label: 'The Challenge' },
+  { key: 'approach', label: 'The Approach' },
+  { key: 'outcome', label: 'The Outcome' },
+];
 
 export default function ProjectDetail() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const project = projects.find(p => p.id === id);
+  const idx = projects.findIndex((p) => p.id === id);
+  const project = idx >= 0 ? projects[idx] : null;
+  const nextProject = project ? projects[(idx + 1) % projects.length] : null;
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [id]);
 
   if (!project) {
     return (
       <div className="detail-notfound">
         <p>Project not found.</p>
-        <button onClick={() => navigate('/')}>← Back home</button>
+        <button type="button" className="btn" onClick={() => navigate('/')}>
+          Back home
+        </button>
       </div>
     );
   }
 
+  const hasLinks =
+    project.liveUrl || project.playStoreUrl || project.appStoreUrl || project.githubUrl;
+  const sections = caseSections.filter((s) => project[s.key]);
+
   return (
-    <>
-      <CustomCursor />
-      <div className="detail-page">
+    <div className="detail-page">
+      <button type="button" className="detail-back" onClick={() => navigate('/')}>
+        <ArrowLeft size={16} strokeWidth={1.75} />
+        <span>Back</span>
+      </button>
 
-        {/* Back button */}
-        <motion.button
-          className="detail-back"
-          onClick={() => navigate('/')}
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.5 }}
-          data-cursor-hover
+      <div className="detail-container">
+        <motion.div
+          className="detail-header"
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
         >
-          <ArrowLeft size={16} />
-          <span>Back</span>
-        </motion.button>
+          <div className="detail-meta">
+            <span>{project.category}</span>
+            <span className="detail-sep" aria-hidden="true">/</span>
+            <span>{[project.type, project.year].filter(Boolean).join(' · ')}</span>
+          </div>
+          <h1 className="detail-title">{project.title}</h1>
+          <p className="detail-summary">{project.summary}</p>
+        </motion.div>
 
-        <div className="detail-container">
-
-          {/* Header */}
-          <motion.div
-            className="detail-header"
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <div className="detail-meta">
-              <span className="detail-category">{project.category}</span>
-              <span className="detail-year">{project.year}</span>
-            </div>
-            <h1 className="detail-title">{project.title}</h1>
-          </motion.div>
-
-          {/* Screenshot */}
-          <motion.div
-            className="detail-screenshot-wrapper"
-            style={{ background: `linear-gradient(135deg, ${project.color} 0%, #0a0a0a 100%)` }}
-            initial={{ opacity: 0, y: 60 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-          >
-            {project.screenshot ? (
+        <motion.div
+          className="detail-frame"
+          initial={{ opacity: 0, y: 32 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <div className="detail-screenshot-wrapper">
+            {project.cover ? (
               <img
-                src={project.screenshot}
+                src={project.cover}
                 alt={project.title}
                 className="detail-screenshot-img"
               />
             ) : (
               <div className="detail-screenshot-placeholder">
-                <div className="placeholder-rings">
-                  <div className="p-ring r1" style={{ borderColor: project.accent }} />
-                  <div className="p-ring r2" style={{ borderColor: project.accent }} />
-                </div>
-                <span className="placeholder-name" style={{ color: project.accent }}>
-                  {project.title}
-                </span>
-                <span className="placeholder-hint">Add your screenshot in projects.js</span>
+                <span className="placeholder-name">{project.title}</span>
+                <span className="placeholder-hint">Live web application</span>
               </div>
             )}
-          </motion.div>
+          </div>
+        </motion.div>
 
-          {/* Body: description + tech + links */}
-          <motion.div
-            className="detail-body"
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-          >
-            {/* Description */}
-            <div className="detail-section">
-              <span className="detail-section-label">Overview</span>
-              <p className="detail-description">{project.description}</p>
+        <motion.div
+          className="detail-body"
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+        >
+          {sections.map((section) => (
+            <div key={section.key} className="detail-section">
+              <h2 className="detail-section-label">{section.label}</h2>
+              <p className="detail-description">{project[section.key]}</p>
             </div>
+          ))}
 
-            {/* Tech stack */}
+          {project.screenshots?.length > 0 && (
             <div className="detail-section">
-              <span className="detail-section-label">Tech Stack</span>
-              <div className="detail-tech-grid">
-                {project.tech.map((t, i) => (
-                  <motion.span
-                    key={t}
-                    className="detail-tech-pill"
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ delay: 0.4 + i * 0.05, duration: 0.4 }}
-                    style={{ '--accent': project.accent }}
-                  >
-                    {t}
-                  </motion.span>
+              <h2 className="detail-section-label">Gallery</h2>
+              <div className="detail-gallery">
+                {project.screenshots.map((src, i) => (
+                  <img
+                    key={i}
+                    src={src}
+                    alt={`${project.title} screenshot ${i + 1}`}
+                    className="detail-gallery-img"
+                    loading="lazy"
+                  />
                 ))}
               </div>
             </div>
+          )}
 
-            {/* Links */}
-            <div className="detail-section detail-links">
-              <a href={project.liveUrl} target="_blank" rel="noopener noreferrer"
-                className="detail-link detail-link--primary" data-cursor-hover>
-                <ExternalLink size={16} />
-                <span>View Live Project</span>
-              </a>
-              <a href={project.githubUrl} target="_blank" rel="noopener noreferrer"
-                className="detail-link" data-cursor-hover>
-                <Github size={16} />
-                <span>View Source</span>
-              </a>
+          {project.tech?.length > 0 && (
+            <div className="detail-section">
+              <h2 className="detail-section-label">Built with</h2>
+              <div className="detail-tech-grid">
+                {project.tech.map((t) => (
+                  <span key={t} className="detail-tech-pill">
+                    {t}
+                  </span>
+                ))}
+              </div>
             </div>
-          </motion.div>
-        </div>
+          )}
+
+          {project.role && (
+            <div className="detail-section">
+              <h2 className="detail-section-label">Role</h2>
+              <p className="detail-description">{project.role}</p>
+            </div>
+          )}
+
+          {hasLinks && (
+            <div className="detail-links">
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn--primary"
+                >
+                  <ExternalLink size={15} strokeWidth={1.75} />
+                  <span>View live project</span>
+                </a>
+              )}
+              {project.playStoreUrl && (
+                <a
+                  href={project.playStoreUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn"
+                >
+                  <Smartphone size={15} strokeWidth={1.75} />
+                  <span>Google Play</span>
+                </a>
+              )}
+              {project.appStoreUrl && (
+                <a
+                  href={project.appStoreUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn"
+                >
+                  <Smartphone size={15} strokeWidth={1.75} />
+                  <span>App Store</span>
+                </a>
+              )}
+              {project.githubUrl && (
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn"
+                >
+                  <Github size={15} strokeWidth={1.75} />
+                  <span>Source</span>
+                </a>
+              )}
+            </div>
+          )}
+        </motion.div>
+
+        {nextProject && nextProject.id !== project.id && (
+          <Link to={`/project/${nextProject.id}`} className="detail-next">
+            <span className="detail-next-label">Next case study</span>
+            <span className="detail-next-title">
+              {nextProject.title}
+              <ArrowRight size={22} strokeWidth={1.75} />
+            </span>
+          </Link>
+        )}
       </div>
-    </>
+    </div>
   );
 }

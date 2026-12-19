@@ -1,193 +1,192 @@
-import { motion, useMotionValue, useSpring, useTransform, AnimatePresence } from 'framer-motion';
-import { useRef, useState, useEffect, useCallback } from 'react';
+import { useRef, useState } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { ArrowUpRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { projects } from '../data/projects';
 import './HeroSection.css';
 
-/* ── Per-letter interactive component ── */
-function InteractiveLetter({ char, index, isOutline }) {
-  const ref = useRef(null);
-  const [hovered, setHovered] = useState(false);
+const makeupStore = projects.find((p) => p.id === 'the-makeup-store-wangkhei');
+const daciana = projects.find((p) => p.id === 'daciana');
 
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const springX = useSpring(x, { stiffness: 300, damping: 20 });
-  const springY = useSpring(y, { stiffness: 300, damping: 20 });
+const slides = [
+  {
+    id: 'daciana-everyday',
+    projectId: daciana.id,
+    title: 'Daciana',
+    subtitle: daciana.ratingMeta || daciana.type,
+    image: daciana.views?.[0]?.src || daciana.cover,
+    alt: 'Daciana online storefront and mobile app preview',
+  },
+  {
+    id: 'makeup-store-hero',
+    projectId: makeupStore.id,
+    title: 'The Makeup Store',
+    subtitle: makeupStore.rating ? `${makeupStore.rating}★ on Play Store` : makeupStore.type,
+    image: makeupStore.views?.[0]?.src || makeupStore.cover,
+    alt: 'The Makeup Store Wangkhei storefront and mobile app preview',
+  },
+  {
+    id: 'daciana-beauty',
+    projectId: daciana.id,
+    title: 'Beauty Edit',
+    subtitle: 'Daciana · iOS & Android',
+    image: daciana.views?.[1]?.src || daciana.screenshots?.[0] || daciana.cover,
+    alt: 'Daciana beauty collection mobile experience',
+  },
+];
 
-  const handleMouse = useCallback((e) => {
-    if (!ref.current) return;
-    const rect = ref.current.getBoundingClientRect();
-    const cx = rect.left + rect.width / 2;
-    const cy = rect.top + rect.height / 2;
-    // Magnetic pull toward cursor
-    const dx = (e.clientX - cx) * 0.2;
-    const dy = (e.clientY - cy) * 0.25;
-    x.set(dx);
-    y.set(dy);
-  }, [x, y]);
+const spring = { type: 'spring', stiffness: 280, damping: 30, mass: 0.9 };
 
-  const handleLeave = () => {
-    x.set(0);
-    y.set(0);
-    setHovered(false);
-  };
-
-  return (
-    <motion.span
-      ref={ref}
-      className={`hero-letter ${isOutline ? 'letter-outline' : ''} ${hovered ? 'letter-hovered' : ''}`}
-      style={{ x: springX, y: springY, display: 'inline-block' }}
-      onMouseEnter={() => setHovered(true)}
-      onMouseMove={handleMouse}
-      onMouseLeave={handleLeave}
-      initial={{ opacity: 0, y: 80, rotateX: -90 }}
-      animate={{ opacity: 1, y: 0, rotateX: 0 }}
-      transition={{
-        duration: 0.7,
-        delay: 0.1 + index * 0.04,
-        ease: [0.16, 1, 0.3, 1],
-      }}
-      whileHover={{
-        scale: 1.15,
-        transition: { duration: 0.2 },
-      }}
-      data-cursor-hover
-    >
-      {char}
-    </motion.span>
-  );
+function getRelativeOffset(index, activeIndex, total) {
+  let diff = index - activeIndex;
+  if (diff > total / 2) diff -= total;
+  if (diff < -total / 2) diff += total;
+  return diff;
 }
 
-/* ── Scramble text — cycles random chars then settles ── */
-function useScrambleText(finalText, startDelay = 800) {
-  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%';
-  const [display, setDisplay] = useState(finalText.split('').map(() => ' '));
-  const [done, setDone] = useState(false);
-
-  useEffect(() => {
-    const len = finalText.length;
-    let frame = 0;
-    const totalFrames = len * 3;
-    let intervalId;
-
-    const timeout = setTimeout(() => {
-      intervalId = setInterval(() => {
-        frame++;
-        const next = finalText.split('').map((ch, i) => {
-          if (ch === ' ') return ' ';
-          const settleAt = i * 3;
-          if (frame >= settleAt) return ch;
-          return chars[Math.floor(Math.random() * chars.length)];
-        });
-        setDisplay(next);
-        if (frame >= totalFrames) {
-          clearInterval(intervalId);
-          setDisplay(finalText.split(''));
-          setDone(true);
-        }
-      }, 40);
-    }, startDelay);
-
-    return () => {
-      clearTimeout(timeout);
-      clearInterval(intervalId);
-    };
-  }, [finalText, startDelay]);
-
-  return { display, done };
-}
-
-/* ── Interactive word row ── */
-function InteractiveWord({ word, isOutline, delay = 0 }) {
-  const { display, done } = useScrambleText(word, delay);
-
-  return (
-    <div className="hero-name-row" style={{ perspective: '600px' }}>
-      {done
-        ? word.split('').map((ch, i) => (
-            <InteractiveLetter key={`${ch}-${i}`} char={ch} index={i} isOutline={isOutline} />
-          ))
-        : display.map((ch, i) => (
-            <motion.span
-              key={`scramble-${i}`}
-              className={`hero-letter scramble-char ${isOutline ? 'letter-outline' : ''}`}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: i * 0.02 }}
-            >
-              {ch}
-            </motion.span>
-          ))
-      }
-    </div>
-  );
-}
-
-/* ═══════════════════ MAIN HERO ═══════════════════ */
 export default function HeroSection() {
-  const [time, setTime] = useState('');
+  const [activeIdx, setActiveIdx] = useState(1);
+  const sectionRef = useRef(null);
 
-  useEffect(() => {
-    const update = () => {
-      setTime(new Date().toLocaleTimeString('en-US', {
-        hour: '2-digit', minute: '2-digit', second: '2-digit',
-        timeZone: 'Asia/Kolkata',
-      }));
-    };
-    update();
-    const id = setInterval(update, 1000);
-    return () => clearInterval(id);
-  }, []);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start start', 'end start'],
+  });
+
+  const centerY = useTransform(scrollYProgress, [0, 1], [0, -34]);
+  const sideY = useTransform(scrollYProgress, [0, 1], [0, 18]);
+
+  const activeSlide = slides[activeIdx];
 
   return (
-    <section id="home" className="hero-section">
-      {/* ── Top meta bar ── */}
-      <div className="hero-meta">
-        <span className="hero-meta-item">BASED IN INDIA</span>
-        <span className="hero-meta-item hero-time">{time} IST</span>
-        <span className="hero-meta-item">AVAILABLE FOR WORK</span>
-      </div>
+    <section id="home" ref={sectionRef} className="hero-section">
+      <div className="hero-aura" aria-hidden="true" />
 
-      {/* ── Central name block ── */}
-      <div className="hero-center">
-        <InteractiveWord word="LUWANG" isOutline={false} delay={400} />
-        <InteractiveWord word="TECH" isOutline={true} delay={800} />
-
-        {/* Role tag */}
-        <motion.div
-          className="hero-role"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 1.4 }}
+      <div className="container hero-thesis">
+        <motion.h1
+          className="hero-title"
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
         >
-          <span>✦</span>
-          <span>Full-Stack Developer</span>
-          <span>✦</span>
-          <span>UI/UX Enthusiast</span>
-          <span>✦</span>
-          <span>Problem Solver</span>
+          We design and ship apps people <em>keep.</em>
+        </motion.h1>
+
+        <motion.p
+          className="hero-promise"
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
+        >
+          Luwang Tech builds fast websites, web apps, and iOS &amp; Android apps for small
+          businesses, starting at ₹10,000.
+        </motion.p>
+
+        <motion.div
+          className="hero-actions"
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <a href="#brief" className="btn btn--primary">
+            Start a project
+          </a>
+          <a href="#pricing" className="btn">
+            See pricing
+          </a>
         </motion.div>
       </div>
 
-      {/* ── Bottom bar ── */}
       <motion.div
-        className="hero-bottom"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.5, duration: 0.8 }}
+        className="triptych-stage"
+        initial={{ opacity: 0, y: 28 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
       >
-        <a href="#projects" className="hero-cta" data-cursor-hover>
-          <span>View Selected Work</span>
-          <span className="hero-cta-arrow">↓</span>
-        </a>
-        <a href="#contact" className="hero-cta" data-cursor-hover>
-          <span>Get in Touch</span>
-          <span className="hero-cta-arrow">→</span>
-        </a>
+        <div className="triptych-track" role="region" aria-label="Featured shipped apps">
+          {slides.map((slide, idx) => {
+            const offset = getRelativeOffset(idx, activeIdx, slides.length);
+            const isCenter = offset === 0;
+            const translateX = offset * 76;
+
+            return (
+              <motion.div
+                key={slide.id}
+                className={`triptych-slot ${isCenter ? 'is-center' : 'is-side'}`}
+                style={{ y: isCenter ? centerY : sideY }}
+                animate={{
+                  x: `${translateX}%`,
+                  scale: isCenter ? 1 : 0.78,
+                  opacity: isCenter ? 1 : 0.42,
+                  rotateY: offset * -10,
+                  zIndex: isCenter ? 3 : 1,
+                }}
+                transition={spring}
+              >
+                {isCenter ? (
+                  <Link
+                    to={`/project/${slide.projectId}`}
+                    className="triptych-frame triptych-frame--active"
+                    aria-label={`View ${slide.title} case study`}
+                  >
+                    <div className="triptych-screen">
+                      <img src={slide.image} alt={slide.alt} />
+                    </div>
+                  </Link>
+                ) : (
+                  <button
+                    type="button"
+                    className="triptych-frame triptych-frame--side"
+                    onClick={() => setActiveIdx(idx)}
+                    aria-label={`Focus ${slide.title}`}
+                  >
+                    <div className="triptych-screen">
+                      <img src={slide.image} alt={slide.alt} />
+                    </div>
+                  </button>
+                )}
+              </motion.div>
+            );
+          })}
+        </div>
+
+        <div className="container triptych-caption-row">
+          <div className="triptych-meta">
+            <span className="triptych-title">{activeSlide.title}</span>
+            <span className="triptych-sub mono-num">{activeSlide.subtitle}</span>
+          </div>
+
+          <div className="triptych-controls" role="tablist" aria-label="Choose featured app preview">
+            {slides.map((slide, idx) => (
+              <button
+                key={slide.id}
+                type="button"
+                role="tab"
+                aria-selected={idx === activeIdx}
+                className={`triptych-dot-btn ${idx === activeIdx ? 'is-active' : ''}`}
+                onClick={() => setActiveIdx(idx)}
+                aria-label={slide.title}
+              >
+                {idx === activeIdx && (
+                  <motion.span
+                    layoutId="triptych-active-pill"
+                    className="triptych-dot-pill"
+                    transition={spring}
+                  />
+                )}
+                <span className="triptych-dot-label">{slide.title}</span>
+              </button>
+            ))}
+          </div>
+
+          <Link to={`/project/${activeSlide.projectId}`} className="triptych-link">
+            <span>Case study</span>
+            <ArrowUpRight size={15} strokeWidth={1.75} />
+          </Link>
+        </div>
       </motion.div>
 
-      {/* Scroll indicator */}
-      <div className="scroll-line">
-        <div className="scroll-line-inner" />
-      </div>
+      <div className="hero-bottom-fade" aria-hidden="true" />
     </section>
   );
 }

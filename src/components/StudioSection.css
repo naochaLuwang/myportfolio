@@ -1,0 +1,81 @@
+/* ═══════════════════════════ STUDIO MANIFESTO ═══════════════════════════ */
+.studio-section {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.studio-statement {
+  max-width: 920px;
+}
+
+.studio-manifesto {
+  font-size: clamp(30px, 4.1vw, 56px);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+
+.studio-manifesto em {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.studio-sub {
+  max-width: 52ch;
+  margin-top: 28px;
+  font-size: clamp(16px, 1.45vw, 18px);
+  line-height: 1.65;
+  color: var(--body);
+}
+
+.studio-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 48px);
+  margin-top: clamp(56px, 7vw, 88px);
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.stat-num {
+  font-size: clamp(44px, 5.4vw, 72px);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.stat-label {
+  font-size: 14.5px;
+  color: var(--body);
+}
+
+.studio-location {
+  margin-top: 56px;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.studio-location span[aria-hidden] {
+  margin: 0 6px;
+  opacity: 0.4;
+}
+
+@media (max-width: 640px) {
+  .studio-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 24px;
+  }
+}
+
+@media (max-width: 420px) {
+  .studio-stats {
+    grid-template-columns: 1fr;
+  }
+}
