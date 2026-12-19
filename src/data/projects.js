@@ -3,6 +3,13 @@
 // case-study page (/project/:id).
 // ─────────────────────────────────────────────────────────────
 
+import hrmStaffWorkspace from '../assets/hrm/hrm-staff-workspace.jpg';
+import hrmSignIn from '../assets/hrm/hrm-sign-in.jpg';
+import hrmLivePresence from '../assets/hrm/hrm-live-presence.jpg';
+import makeupStoreHero from '../assets/makeup-store/makeup-store-hero.jpg';
+import makeupStoreAppBanner from '../assets/makeup-store/makeup-store-app-banner.jpg';
+import dacianaHero from '../assets/daciana/daciana-hero.jpg';
+
 export const projects = [
   {
     id: 'the-makeup-store-wangkhei',
@@ -24,12 +31,15 @@ export const projects = [
       'Live on both Google Play (4.8★, 120+ reviews) and the App Store, selling a full catalog of luxury makeup and skincare brands.',
     role: 'Design & Development',
     tech: ['Next.js', 'Supabase', 'TailwindCSS', 'Android (TWA)', 'iOS'],
-    cover:
-      'https://play-lh.googleusercontent.com/dUduLnu0oAOEczx7g_NLasJ1UVt4XCnliixkXV3kEPZLlWuCAE5jZW8YBlT2ZlvNd_Tl-tHBBNv1hmlcMSTN-CM=w1052-h592-rw',
+    cover: makeupStoreHero,
     views: [
       {
         label: 'Storefront',
-        src: 'https://play-lh.googleusercontent.com/dUduLnu0oAOEczx7g_NLasJ1UVt4XCnliixkXV3kEPZLlWuCAE5jZW8YBlT2ZlvNd_Tl-tHBBNv1hmlcMSTN-CM=w1052-h592-rw',
+        src: makeupStoreHero,
+      },
+      {
+        label: 'App',
+        src: makeupStoreAppBanner,
       },
       {
         label: 'Catalog',
@@ -41,6 +51,7 @@ export const projects = [
       },
     ],
     screenshots: [
+      makeupStoreAppBanner,
       'https://play-lh.googleusercontent.com/zSDjHhn7ehIOHfurwYupa8n9QplLtAZphaYIUWiXsAkqlWv1TgLqlAcsoj222s5HN46nIXMfCVJgDnz_pxcH8A=w1052-h592-rw',
       'https://play-lh.googleusercontent.com/Lvi1yQXDNiW5PfcKXNd3VCaBiXN-J40OIl601C3_c_k7fZ_rckau1CmRBLHopnyzH1xe-fEbkdAwSHKr8D1eKQ=w1052-h592-rw',
     ],
@@ -72,9 +83,12 @@ export const projects = [
       'Live online store plus native Android and iOS apps, serving cosmetics and stationery customers from a single, easy-to-manage storefront.',
     role: 'Design & Development',
     tech: ['Next.js', 'Supabase', 'TailwindCSS', 'Android', 'iOS'],
-    cover:
-      'https://bcozsouelwdvlkcfxerx.supabase.co/storage/v1/object/public/storefront-media/storefront/collections/everyday-edit-4fb82874381d.webp',
+    cover: dacianaHero,
     views: [
+      {
+        label: 'Storefront',
+        src: dacianaHero,
+      },
       {
         label: 'Everyday',
         src: 'https://bcozsouelwdvlkcfxerx.supabase.co/storage/v1/object/public/storefront-media/storefront/collections/everyday-edit-4fb82874381d.webp',
@@ -105,28 +119,36 @@ export const projects = [
   },
   {
     id: 'hrm-portal',
-    title: 'HRM Portal',
-    shortTitle: 'HRM Portal',
-    year: '2025',
-    category: 'Internal Tools',
+    title: 'The Makeup Store HRM',
+    shortTitle: 'Store HRM',
+    year: '2026',
+    category: 'Internal Tools & Operations',
     type: 'Web App',
-    featured: false,
+    featured: true,
     rating: null,
-    ratingMeta: null,
-    summary: 'A web-based HR management portal for handling staff records, schedules, and day-to-day operations.',
-    problem: null,
-    approach: null,
-    outcome: null,
+    ratingMeta: 'Live staff & admin workspace',
+    summary:
+      'A custom HR and store operations portal covering staff shifts, live floor presence, attendance tracking, leave requests, and payroll.',
+    problem:
+      'Running a busy beauty retailer meant coordinating floor shifts, attendance, daily checklists, leave requests, and payroll across staff without a single shared workspace.',
+    approach:
+      'Designed and built separate staff and administration workspaces. Staff can view their daily shift, upcoming schedule, tasks, checklists, and request shift changes. Admins get live floor presence, attendance stations, shift planning, swap and leave approvals, location audits, consolidated reports, and payroll.',
+    outcome:
+      'In daily production use at hrm.themakeupstorewangkhei.com, uniting scheduling, attendance, and operations in one focused dark-mode web app.',
     role: 'Design & Development',
-    tech: ['Web App', 'Auth', 'Dashboard'],
-    cover: null,
-    views: [],
-    screenshots: [],
+    tech: ['Web App', 'Auth & Roles', 'Attendance', 'Shift Planner', 'Payroll'],
+    cover: hrmSignIn,
+    views: [
+      { label: 'Sign in', src: hrmSignIn },
+      { label: 'Staff workspace', src: hrmStaffWorkspace },
+      { label: 'Live presence', src: hrmLivePresence },
+    ],
+    screenshots: [hrmStaffWorkspace, hrmLivePresence],
     liveUrl: 'https://hrm.themakeupstorewangkhei.com',
     playStoreUrl: null,
     appStoreUrl: null,
     githubUrl: null,
-    color: '#11161f',
+    color: '#1b131d',
     accent: '#c4ceff',
   },
 ];

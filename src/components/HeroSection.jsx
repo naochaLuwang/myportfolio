@@ -7,6 +7,7 @@ import './HeroSection.css';
 
 const makeupStore = projects.find((p) => p.id === 'the-makeup-store-wangkhei');
 const daciana = projects.find((p) => p.id === 'daciana');
+const storeHrm = projects.find((p) => p.id === 'hrm-portal');
 
 const slides = [
   {
@@ -18,20 +19,20 @@ const slides = [
     alt: 'Daciana online storefront and mobile app preview',
   },
   {
+    id: 'makeup-store-hrm',
+    projectId: storeHrm.id,
+    title: storeHrm.shortTitle || storeHrm.title,
+    subtitle: storeHrm.ratingMeta || storeHrm.type,
+    image: storeHrm.cover,
+    alt: 'The Makeup Store HRM sign-in screen',
+  },
+  {
     id: 'makeup-store-hero',
     projectId: makeupStore.id,
     title: 'The Makeup Store',
     subtitle: makeupStore.rating ? `${makeupStore.rating}★ on Play Store` : makeupStore.type,
     image: makeupStore.views?.[0]?.src || makeupStore.cover,
     alt: 'The Makeup Store Wangkhei storefront and mobile app preview',
-  },
-  {
-    id: 'daciana-beauty',
-    projectId: daciana.id,
-    title: 'Beauty Edit',
-    subtitle: 'Daciana · iOS & Android',
-    image: daciana.views?.[1]?.src || daciana.screenshots?.[0] || daciana.cover,
-    alt: 'Daciana beauty collection mobile experience',
   },
 ];
 
